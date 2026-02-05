@@ -1,1 +1,238 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<title>OS Python – מדריך ענק לכל מה שלמדנו</title>
+<style>
+body { background: #fff0f8; color: #330033; font-family: Arial, sans-serif; line-height: 1.5; padding: 20px; }
+header { background: #ff66aa; color: white; padding: 20px; text-align: center; }
+h1, h2 { color: #990066; }
+section { margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px solid #ff99cc; }
+pre { background: #ffe6f0; border: 1px solid #ff66aa; padding: 15px; border-radius: 8px; overflow-x: auto; direction: ltr; }
+code { color: #880055; font-family: Consolas, monospace; }
+.example { background: #ffe6f0; border-left: 4px solid #ff66aa; padding: 10px; margin: 10px 0; }
+</style>
+</head>
+<body>
 
+<header>
+    <h1>📚 OS Python – מדריך ענק למבחן!</h1>
+    <p>כל מה שקשור ל־os, os.path, shutil + דוגמאות תרגול</p>
+</header>
+
+<!-- Basic OS Functions -->
+<section>
+<h2>📌 מה זה ספריית OS?</h2>
+<p>ספריית <code>os</code> ב-Python מאפשרת לתקשר עם מערכת הקבצים ועם מערכת ההפעלה:</p>
+<ul>
+<li>ניהול תיקיות וקבצים</li>
+<li>בדיקות על נתיבים</li>
+<li>הרצת פקודות מערכת</li>
+<li>שימוש בשמות קבצים, נתיבים ועוד</li>
+</ul>
+<p>היא חלק מה־Standard Library של פייתון — אין צורך בהתקנה.</p>
+</section>
+
+<!-- os.getcwd -->
+<section>
+<h2>📁 os.getcwd()</h2>
+<p>מחזיר את הנתיב של התיקייה שבה הקוד רץ כרגע.</p>
+<pre><code>import os
+
+current = os.getcwd()
+print("Current Directory:", current)</code></pre>
+<div class="example">
+<strong>דוגמה לפלט:</strong><br>
+Current Directory: C:\Users\Topaz\Projects
+</div>
+</section>
+
+<!-- os.chdir -->
+<section>
+<h2>📁 os.chdir(path)</h2>
+<p>משנה את תיקיית העבודה הנוכחית ל־<code>path</code>.</p>
+<pre><code>import os
+
+print(os.getcwd())
+os.chdir("C:/")   # שינוי לתיקייה אחרת
+print(os.getcwd())</code></pre>
+<div class="example"><strong>פלט:</strong><br>
+C:\Users\Topaz\Projects<br>
+C:\</div>
+</section>
+
+<!-- os.listdir -->
+<section>
+<h2>📂 os.listdir(path)</h2>
+<p>מחזיר רשימה של שמות קבצים ותיקיות בנתיב.</p>
+<pre><code>import os
+
+items = os.listdir("C:/")
+print(items)</code></pre>
+<div class="example"><strong>פלט:</strong><br>
+['Users', 'Windows', 'Program Files', ...]</div>
+</section>
+
+<!-- os.mkdir/os.makedirs -->
+<section>
+<h2>📂 יצירת תיקיות</h2>
+<p><strong>os.mkdir</strong> – יוצר תיקייה אחת.<br>
+<strong>os.makedirs</strong> – יוצר גם תתי-תיקיות (רקורסיבי).</p>
+<pre><code>import os
+
+# תיקייה בודדת
+os.mkdir("MyFolder")
+
+# תיקיות כולל תתי תיקיות
+os.makedirs("Main/Sub1/Sub2", exist_ok=True)</code></pre>
+<div class="example">לא זורק שגיאה אם קיים כבר – בגלל exist_ok=True</div>
+</section>
+
+<!-- os.remove/os.rmdir -->
+<section>
+<h2>🗑️ מחיקת קבצים ותיקיות</h2>
+<p><code>os.remove(path)</code> – מוחק קובץ.<br>
+<code>os.rmdir(path)</code> – מוחק תיקייה ריקה בלבד.</p>
+<pre><code>import os
+
+# מחיקת קובץ
+os.remove("MyFolder/file.txt")
+
+# מחיקת תיקייה ריקה
+os.rmdir("MyFolder")</code></pre>
+<div class="example">אם התיקייה לא ריקה – תקבל שגיאה.</div>
+</section>
+
+<!-- shutil operations -->
+<section>
+<h2>📦 פעולות מתקדמות – shutil</h2>
+<p><code>shutil</code> מאפשרת העתקה, העברה, מחיקה מלאה של תיקיות.</p>
+<pre><code>import shutil
+
+# העתק קובץ
+shutil.copy("file.txt", "copy_file.txt")
+
+# העתקה עם שמירת metadata
+shutil.copy2("file.txt", "copy2.txt")
+
+# העתקת תיקייה שלמה
+shutil.copytree("Folder1", "FolderBackup")
+
+# העברת קובץ/תיקייה
+shutil.move("file.txt", "Folder1/")
+
+# מחיקת תיקייה שלמה כולל קבצים
+shutil.rmtree("FolderBackup")</code></pre>
+</section>
+
+<!-- os.path checks -->
+<section>
+<h2>🔍 os.path – בדיקות נתיבים</h2>
+<ul>
+<li><code>os.path.exists(path)</code> – האם קיים?</li>
+<li><code>os.path.isfile(path)</code> – האם זה קובץ?</li>
+<li><code>os.path.isdir(path)</code> – האם זה תיקייה?</li>
+<li><code>os.path.join(a,b)</code> – מחבר נתיבים נכון</li>
+<li><code>os.path.basename(path)</code> – שם הקובץ</li>
+<li><code>os.path.dirname(path)</code> – נתיב תיקייה</li>
+<li><code>os.path.splitext(path)</code> – שם + סיומת</li>
+</ul>
+<pre><code>import os
+
+print(os.path.exists("somefile.txt"))
+print(os.path.isfile("somefile.txt"))
+print(os.path.isdir("Folder1"))
+
+joined = os.path.join("Parent", "Child", "file.txt")
+print(joined)</code></pre>
+<div class="example">
+פלט אפשרי:<br>
+True / False<br>
+Parent\Child\file.txt
+</div>
+</section>
+
+<!-- os.system vs os.popen -->
+<section>
+<h2>💻 הרצת פקודות מערכת</h2>
+<p><code>os.system</code> – מריץ פקודה ומדפיס פלט למסך.</p>
+<pre><code>import os
+
+os.system("dir")  # רק פלט למסך</code></pre>
+
+<p><code>os.popen(command).read()</code> – מריץ פקודה ומחזיר את הפלט למשתנה.</p>
+<pre><code>import os
+
+output = os.popen("ipconfig").read()
+print(output)</code></pre>
+<div class="example">
+שימוש טוב כשאת רוצה לעבד את הפלט או לשמור אותו בקובץ.
+</div>
+</section>
+
+<!-- os.walk explanation -->
+<section>
+<h2>🌳 os.walk – סריקה רקורסיבית</h2>
+<p>מעביר דרך כל התיקיה ותתי התיקיות.</p>
+<pre><code>import os
+
+for root, dirs, files in os.walk("D:/Project"):
+    print("Root:", root)
+    print("Dirs:", dirs)
+    print("Files:", files)
+    print("---------------")</code></pre>
+<ul>
+<li><strong>root</strong> – הנתיב הנוכחי</li>
+<li><strong>dirs</strong> – רשימת תיקיות בתוך root</li>
+<li><strong>files</strong> – רשימת קבצים בתוך root</li>
+</ul>
+<div class="example">
+פלט לדוגמה:<br>
+Root: D:/Project<br>
+Dirs: ['sub1', 'sub2']<br>
+Files: ['file1.txt', 'file2.py']
+</div>
+</section>
+
+<!-- os.urandom -->
+<section>
+<h2>🔐 os.urandom – מספרים אקראיים</h2>
+<p>מייצר מספר ביטים אקראיים, שימושי להצפנה/סיסמאות.</p>
+<pre><code>import os
+
+rand_bytes = os.urandom(8)
+print(rand_bytes)
+print(rand_bytes.hex())  # הופך לטקסט קריא</code></pre>
+</section>
+
+<!-- Examples of real-world OS usage -->
+<section>
+<h2>🏁 מקרים שימושיים וטעויות נפוצות</h2>
+
+<h3>📌 מקרה – פתיחת TXT בתוך תיקייה</h3>
+<pre><code>import os
+
+folder = "MyData"
+os.makedirs(folder, exist_ok=True)
+
+file_path = os.path.join(folder, "info.txt")
+with open(file_path, "w") as f:
+    f.write("This is data.")
+
+with open(file_path, "r") as f:
+    print(f.read())</code></pre>
+
+<h3>📌 סימון קובץ לא קיים</h3>
+<pre><code>import os
+
+if not os.path.exists("no_file.txt"):
+    print("הקובץ לא קיים")</code></pre>
+
+<h3>📌 כשהתיקייה לא ריקה ומשתמשים os.rmdir</h3>
+<pre><code>import os
+# os.rmdir("Folder1") # ⚠️ שגיאה אם לא ריק</code></pre>
+<p>במקרה כזה עדיף להשתמש ב-<code>shutil.rmtree</code>.</p>
+</section>
+
+</body>
+</html>
